@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 authors = [{name = "The PQBlocks Authors"}]
 keywords = ["cbom", "cars", "crypto-agility", "cyclonedx", "sarif", "ci-gate", "post-quantum", "pqc"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
