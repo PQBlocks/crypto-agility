@@ -50,6 +50,48 @@ Exit codes: `0` pass, `1` policy failure (score below threshold, a Grade-F compo
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    IN["CycloneDX 1.6 CBOM JSON"] --> PARSE["cbom.parse_cbom / parse_cbom_dict"]
+    PARSE -->|"Validates specVersion 1.6 and grades"| CBOM["CBOM & CBOMComponent Dataclasses"]
+    CBOM --> D2["cars_scoring.compute_cars_score (d1..d5, WEIGHT_PROFILES)"]
+    CBOM --> D3["ast_decoupling.compute_d3 (is_decoupled)"]
+    D3 --> D2
+    DIFF["Optional Git Diff (--diff-file / --diff-base)"] --> GATE["ci_gate.evaluate_gate"]
+    D2 --> GATE
+    CBOM --> GATE
+    GATE -->|"score < min_cars, Grade-F, or regression"| EXIT["Exit Code (0 pass / 1 fail / 2 error)"]
+    GATE --> SARIF["sarif_export.export_sarif (SARIF 2.1.0)"]
+    GATE --> JSON["JSON Summary & GitLab Report (cli.run_gate_logic)"]
+```
+
+```mermaid
+sequenceDiagram
+    participant Caller as "CLI / Python Caller"
+    participant CBOMMod as "pqblocks_agility.cbom"
+    participant Scoring as "pqblocks_agility.cars_scoring"
+    participant AST as "pqblocks_agility.ast_decoupling"
+    participant Gate as "pqblocks_agility.ci_gate"
+    participant SARIF as "pqblocks_agility.sarif_export"
+
+    Caller->>CBOMMod: parse_cbom(cbom_path)
+    CBOMMod-->>Caller: CBOM(components)
+    Caller->>Gate: evaluate_gate(cbom, min_cars, diff, fail_on_regression)
+    Gate->>Scoring: compute_cars_score(cbom, profile, d1_mode)
+    Scoring->>AST: compute_d3(cbom)
+    AST-->>Scoring: d3 decoupling ratio
+    Scoring-->>Gate: cars_score, dimensions
+    Gate->>Gate: get_cars_tier(cars_score) & _diff_introduces_new_crypto(diff, cbom)
+    Gate-->>Caller: gate result (exit_code, passed, reasons)
+    opt sarif_out configured
+        Caller->>SARIF: export_sarif(cbom, cars_score, dimensions, tier, path)
+    end
+```
+
+---
+
 ## Usage
 
 ### Command Line Interface
