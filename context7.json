@@ -1,0 +1,24 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "pqblocks-agility",
+  "description": "Python tool that computes a Cryptographic Agility Readiness Score from CycloneDX 1.6 CBOMs and acts as a CI gate that fails pull requests which re-introduce quantum-vulnerable primitives; exports SARIF 2.1.0. An analytics and policy aid, not a cryptographic implementation or a compliance certification. Version 0.1.0.",
+  "excludeFolders": [
+    "tests",
+    "bench",
+    "benchmarks",
+    "build",
+    "bin",
+    "node_modules",
+    "dist"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "LICENSE.md",
+    "AGENTS.md",
+    "SECURITY.md",
+    "BENCHMARKS.md",
+    "EVIDENCE.md",
+    "TESTING.md",
+    "VERIFICATION_REPORT.md"
+  ]
+}
