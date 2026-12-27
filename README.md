@@ -1,7 +1,7 @@
 # pqblocks-agility
 
 [![PyPI version](https://img.shields.io/pypi/v/pqblocks-agility.svg)](https://pypi.org/project/pqblocks-agility/)
-[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/agility/)
+[![Docs](https://img.shields.io/badge/docs-docs.pqblocks.org-059669.svg)](https://docs.pqblocks.org/packages/agility/)
 
 Computes Cryptographic Agility Readiness Scores (CARS) and acts as a CI/CD regression firewall for CycloneDX 1.6 Cryptographic Bills of Materials (CBOM).
 Use it to quantitatively measure how easily your codebase can transition away from deprecated classical cryptography to post-quantum standards, and fail pull requests that re-introduce quantum-vulnerable primitives.
@@ -175,4 +175,4 @@ See [SECURITY_NOTES.md](SECURITY_NOTES.md) for details on AST parsing limits, de
 ## Package Links
 
 - Package Registry: [PyPI (`pqblocks-agility`)](https://pypi.org/project/pqblocks-agility/)
-- Documentation: [PQBlocks Docs](https://pqblocks.github.io/packages/agility/)
+- Documentation: [PQBlocks Docs](https://docs.pqblocks.org/packages/agility/)
